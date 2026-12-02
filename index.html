@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASCII Animation</title>
+    <style>
+        body {
+            background-color: #0d1117;
+            color: #39ff14;
+            font-family: monospace;
+            font-size: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        pre {
+            line-height: 1.1;
+        }
+    </style>
+</head>
+<body>
+    <pre id="ascii-canvas"></pre>
+    <script>
+        const canvas = document.getElementById('ascii-canvas');
+        const chars = ['*', '+', '.', '#', '@', '%'];
+        function generateArt(time) {
+            let output = "";
+            for (let y = 0; y < 30; y++) {
+                for (let x = 0; x < 30; x++) {
+                    const distance = Math.sqrt(Math.pow(x - 15, 2) + Math.pow(y - 15, 2));
+                    const wave = Math.sin(distance - time * 0.005);
+                    if (wave > 0.5) {
+                        output += chars[Math.floor(Math.random() * chars.length)];
+                    } else {
+                        output += " ";
+                    }
+                }
+                output += "\n";
+            }
+            return output;
+        }
+        function animate(time) {
+            canvas.textContent = generateArt(time);
+            requestAnimationFrame(animate);
+        }
+        requestAnimationFrame(animate);
+    </script>
+</body>
+</html>
